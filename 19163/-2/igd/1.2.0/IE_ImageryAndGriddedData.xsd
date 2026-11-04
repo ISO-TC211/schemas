@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+  xmlns:igd="https://schemas.isotc211.org/19163/-2/igd/1.2"
+  xmlns:smi="https://schemas.isotc211.org/19130/-3/smi/1.1"
+  xmlns:msr="https://schemas.isotc211.org/19115/-1/msr/1.3"
+  xmlns:gco="https://schemas.isotc211.org/19103/-/gco/1.2"
+  xmlns:cis10="https://schemas.isotc211.org/schemas/19123/-2/cis/1.2"
+  xmlns:cis="https://schemas.isotc211.org/schemas/19123/-2/cis/1.2"
+    targetNamespace="https://schemas.isotc211.org/19163/-2/igd/1.2" 
+    elementFormDefault="qualified"
+    version="1.2.0" 
+    >
+    <!-- 
+          xmlns:gex="https://schemas.isotc211.org/19115/-1/gex/1.3"
+    <xs:import namespace="https://schemas.isotc211.org/19115/-1/gex/1.3" schemaLocation="https://schemas.isotc211.org/19115/-1/gex/1.3.1/extent.xsd"/>
+
+-->
+    <xs:import namespace="https://schemas.isotc211.org/19115/-1/msr/1.3" schemaLocation="https://schemas.isotc211.org/19115/-1/msr/1.3.1/msr.xsd"/>
+    <xs:import namespace="https://schemas.isotc211.org/19103/-/gco/1.2" schemaLocation="https://schemas.isotc211.org/19103/-/gco/1.2.0/gco.xsd"/>
+    <xs:import namespace="https://schemas.isotc211.org/19130/-3/smi/1.1" schemaLocation="https://schemas.isotc211.org/19130/-1/smi/1.1.1/sensorModel.xsd"/>
+    <xs:import namespace="https://schemas.isotc211.org/schemas/19123/-2/cis/1.2" schemaLocation="https://schemas.isotc211.org/19123/-2/cis/1.2/cisAll.xsd"/>
+    <xs:import namespace="https://schemas.isotc211.org/schemas/19123/-2/cis/1.2" schemaLocation="https://schemas.isotc211.org/19123/-2/cis/1.2/cis-annexB-All.xsd"/>
+    <!--   ............................................................................. -->
+    <xs:complexType name="IE_ImageryAndGriddedData_PropertyType">
+        <xs:sequence minOccurs="0">
+            <xs:element ref="igd:IE_ImageryAndGriddedData"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="gco:ObjectReference"/>
+        <xs:attribute ref="gco:nilReason"/>
+    </xs:complexType>
+    <xs:element name="IE_ImageryAndGriddedData" substitutionGroup="cis:AbstractCoverage" type="igd:IE_ImageryAndGriddedData_Type"/>
+    <xs:complexType name="IE_ImageryAndGriddedData_Type">
+        <xs:complexContent>
+            <xs:extension base="cis:AbstractCoverageType">
+                <xs:sequence>
+                    <xs:element name="interpolationType" minOccurs="0" maxOccurs="1" type="cis:InterpolationRestrictionType"/>
+                    <xs:choice>
+                        <xs:element name="georectifiedSpatialInfo" maxOccurs="1" type="igd:IE_Georectified_PropertyType"/>
+                        <xs:element name="georeferenceableSpatialInfo" maxOccurs="1" type="igd:IE_Georeferenceable_PropertyType"/>
+                    </xs:choice>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+    <!--   .............................................................................                                                            -->
+    <xs:complexType name="IE_Georectified_PropertyType">
+        <xs:sequence minOccurs="0">
+            <xs:element ref="igd:IE_Georectified"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="gco:ObjectReference"/>
+        <xs:attribute ref="gco:nilReason"/>
+    </xs:complexType>
+    <xs:element name="IE_Georectified" substitutionGroup="msr:MD_Georectified" type="igd:IE_Georectified_Type"/>
+    <xs:complexType name="IE_Georectified_Type">
+        <xs:complexContent>
+            <xs:extension base="msr:MD_Georectified_Type">
+                <xs:sequence>
+                    <xs:element name="geolocationSource" minOccurs="1" maxOccurs="unbounded" type="igd:IE_GeolocationSourceCode_PropertyType"/>
+                    <xs:element name="correctionModel" minOccurs="1" maxOccurs="unbounded" type="igd:IE_GeometricCorrectionModelCode_PropertyType"/>
+                    <xs:element name="checkPoints" minOccurs="1" maxOccurs="unbounded" type="igd:IE_LocationGCP_PropertyType"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+    <!--   ............................................................................. -->
+    <xs:complexType name="IE_Georeferenceable_PropertyType">
+        <xs:sequence minOccurs="0">
+            <xs:element ref="igd:IE_Georeferenceable"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="gco:ObjectReference"/>
+        <xs:attribute ref="gco:nilReason"/>
+    </xs:complexType>
+    <xs:element name="IE_Georeferenceable"  substitutionGroup="msr:MD_Georeferenceable" type="igd:IE_Georeferenceable_Type"/>
+    <xs:complexType name="IE_Georeferenceable_Type">
+        <xs:complexContent>
+            <xs:extension base="msr:MD_Georeferenceable_Type">
+                <xs:sequence>
+                    <xs:element name="geolocationInfo" minOccurs="1"  maxOccurs="unbounded" type="smi:SD_SensorModel_PropertyType"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+    <!--   ............................................................................. -->
+    <xs:complexType name="IE_LocationGCP_PropertyType">
+        <xs:sequence minOccurs="0">
+            <xs:element ref="igd:IE_LocationGCP"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="gco:ObjectReference"/>
+        <xs:attribute ref="gco:nilReason"/>
+    </xs:complexType>
+    <xs:element name="IE_LocationGCP" type="igd:IE_LocationGCP_Type"/>
+    <xs:complexType name="IE_LocationGCP_Type">
+        <xs:choice>
+            <xs:element name="locationGCP" type="smi:SD_LocationGCP_PropertyType"/>
+            <xs:element name="GCPRepository" type="smi:SD_GCPRepository_PropertyType"/>
+            <xs:element name="imageIdentifiableGCP" type="smi:SD_ImageIdentifiableGCP_PropertyType"/>
+         </xs:choice>
+    </xs:complexType>
+    <!--   ............................................................................. -->
+    <xs:complexType name="IE_GeometricCorrectionModelCode_PropertyType">
+        <xs:sequence minOccurs="0">
+            <xs:element ref="igd:IE_GeometricCorrectionModelCode"/>
+        </xs:sequence>
+        <xs:attribute ref="gco:nilReason"/>
+    </xs:complexType>
+    <xs:element name="IE_GeometricCorrectionModelCode" substitutionGroup="gco:CharacterString" type="gco:CodeListValue_Type"/>
+    <xs:simpleType name="IE_GeometricCorrectionModelCode_Type">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="CorrespondenceModel"/>
+            <xs:enumeration value="PhysicalSensorModel"/>
+            <xs:enumeration value="TrueReplacementModel"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!--   ............................................................................. -->
+        <xs:complexType name="IE_GeolocationSourceCode_PropertyType">
+        <xs:sequence minOccurs="0">
+            <xs:element ref="igd:IE_GeolocationSourceCode"/>
+        </xs:sequence>
+        <xs:attribute ref="gco:nilReason"/>
+    </xs:complexType>
+    <xs:element name="IE_GeolocationSourceCode" substitutionGroup="gco:CharacterString" type="gco:CodeListValue_Type"/>
+    <xs:simpleType name="IE_GeolocationSourceCode_Type">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DEM"/>
+            <xs:enumeration value="GCP"/>
+            <xs:enumeration value="SystemParameters"/>
+            <xs:enumeration value="SystemParameters+DEM"/>
+            <xs:enumeration value="SystemParameters+GCP"/>
+            <xs:enumeration value="SystemParameters+GCP+DEM"/>
+            <xs:enumeration value="GCP+DEM"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>
